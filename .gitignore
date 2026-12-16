@@ -14,5 +14,6 @@ __pycache__/
 /runs/
 /artifacts/*
 !/artifacts/issue1/
+!/artifacts/issue2/
 /logs/
 /checkpoints/
