@@ -1,0 +1,80 @@
+{
+  "seed": 20261216,
+  "anchors": [
+    8020,
+    8022
+  ],
+  "existing_ops": 467,
+  "old_used": 1630,
+  "new": 3852,
+  "distributions": {
+    "train": {
+      "base": 245,
+      "contra": 245,
+      "converse": 245,
+      "inverse": 245,
+      "neg": 237,
+      "strict_ab": 245,
+      "strict_ba": 245,
+      "subset": 245,
+      "superset": 245,
+      "conflict": 245,
+      "related": 245,
+      "rewrite": 235,
+      "anchor": 4,
+      "&": 359,
+      "|": 381,
+      "!": 462
+    },
+    "val": {
+      "base": 65,
+      "contra": 65,
+      "converse": 65,
+      "inverse": 65,
+      "neg": 61,
+      "strict_ab": 65,
+      "strict_ba": 65,
+      "subset": 65,
+      "superset": 65,
+      "conflict": 65,
+      "related": 65,
+      "rewrite": 60,
+      "anchor": 4,
+      "&": 65,
+      "|": 65,
+      "!": 65,
+      "joint": 72,
+      "partial": 72,
+      "empty": 72,
+      "irrelevant": 72
+    },
+    "test": {
+      "base": 85,
+      "contra": 85,
+      "converse": 85,
+      "inverse": 85,
+      "neg": 76,
+      "strict_ab": 85,
+      "strict_ba": 85,
+      "subset": 85,
+      "superset": 85,
+      "conflict": 85,
+      "related": 85,
+      "rewrite": 78,
+      "anchor": 4,
+      "&": 85,
+      "|": 85,
+      "!": 85,
+      "joint": 72,
+      "partial": 72,
+      "empty": 72,
+      "irrelevant": 72
+    }
+  },
+  "sha256": {
+    "pairs.gz": "2d6c9b2f1b0b07c855f78d894fc4e51c477304831e2486c97aef1b9f1c55988b",
+    "queries.gz": "3cbf72c1ad48be22958e1e9463f1c80b753c9eb313573de3fd92477b1719562c",
+    "texts.gz": "6bf44d2d27f7f6e1be1dd7cf276902604515a146d63b177a7c064f510b196ab0",
+    "ops.gz": "a00c414a684ced19b51ac11eae3c5074d097a05ab9c976236fbb45a1516b58cd"
+  }
+}

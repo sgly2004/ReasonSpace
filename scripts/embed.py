@@ -14,14 +14,26 @@ from data import ROOT, SEED, digest, dump, read_rows
 args = argparse.ArgumentParser()
 args.add_argument("model", type=Path)
 args.add_argument("--smoke", action="store_true")
+args.add_argument("--e4", action="store_true")
 cfg = args.parse_args()
 torch.manual_seed(SEED)
 start = time.monotonic()
 source = ROOT / "cp0/formulas.gz"
+if cfg.e4:
+    import json
+    previous = json.loads((ROOT / "e1/encoder.json").read_text())
+    assert digest(Path("runs/e1.npy")) == previous["vectors_sha256"]
+    assert digest(source) == previous["inputs"]
+    source = ROOT.parent / "issue2/e4/texts.gz"
 rows = read_rows(source)
+if cfg.e4:
+    assert rows[:10000] == read_rows(ROOT / "cp0/formulas.gz")
+    rows = rows[10000:]
 texts = [r["text"] for r in rows]
 assert len(set(texts)) == len(texts)
 prefix = "cp0" if cfg.smoke else "e1"
+if cfg.e4:
+    prefix = "e4"
 end = 32 if cfg.smoke else len(texts)
 tokenizer = AutoTokenizer.from_pretrained(cfg.model, local_files_only=True, padding_side="left")
 ids = tokenizer(texts, truncation=False, return_attention_mask=False)["input_ids"]
@@ -32,6 +44,9 @@ fingerprint = {p.name: digest(p) for p in sorted(cfg.model.iterdir())
 identity = dict(model="Qwen3-Embedding-4B", files=fingerprint, inputs=digest(source),
                 pool="last valid token, L2", precision="bf16->fp32", batch=4,
                 max_tokens=maximum, seed=SEED, torch=torch.__version__)
+if cfg.e4:
+    for key in ["model","files","pool","precision","batch","torch"]:
+        assert identity[key] == previous[key]
 cache = Path("runs") / hashlib.sha256(str(identity).encode()).hexdigest()
 cache.mkdir(exist_ok=True, parents=True)
 gb = 10**9
@@ -61,7 +76,7 @@ with torch.inference_mode():
             tmp = dest.with_suffix(".tmp.npy")
             np.save(tmp, arr)
             os.replace(tmp, dest)
-        assert arr.shape == (4, 2560) and np.isfinite(arr).all()
+        assert arr.shape == (min(4,end-i), 2560) and np.isfinite(arr).all()
         arrays.append(arr)
         minimum = min(minimum, torch.cuda.mem_get_info()[0])
         if i % 100 == 0 or i+4 == end:
@@ -75,7 +90,7 @@ with torch.inference_mode():
             assert peak <= 12*gb and minimum >= 3*gb
 vectors = Path("runs") / f"{prefix}.npy"
 np.save(vectors, np.concatenate(arrays))
-dump(ROOT / prefix / "encoder.json", dict(**identity, cache_hits=hits, encoded=end-hits,
+dump((ROOT.parent / "issue2" if cfg.e4 else ROOT) / prefix / "encoder.json", dict(**identity, cache_hits=hits, encoded=end-hits,
      dim=2560, initial_free=initial, min_free=minimum, sampled_process_peak=peak,
      peak_reserved=torch.cuda.max_memory_reserved(), seconds=time.monotonic()-start,
      vectors_sha256=digest(vectors)))
