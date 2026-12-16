@@ -61,6 +61,13 @@ def uncertainty(t):
     return "few" if t.sum()==2 else "many"
 
 
+def group_keys(row, length):
+    task = "task_" + row["kind"]
+    category = "uncertainty_" + row["uncertainty"]
+    return ["all", task, f"length{length}", category, "needed"+str(row["needed"]),
+            "shared"+str(row["shared"]), f"{length}-{task}", f"{length}-{category}"]
+
+
 def tasks(n, w):
     result = defaultdict(list)
     for i, row in enumerate(read_rows(ROOT / f"cp0/tasks{n}.gz")):
@@ -148,9 +155,7 @@ def evaluate_model(n, w, data, mode, d):
                 ps = [project(m,q,w) for m in prefix[i]]
                 t,p = ts[-1],ps[-1]
                 assert uncertainty(t)==row["uncertainty"]
-                for key in ["all",row["kind"],f"length{length}",row["uncertainty"],
-                            "needed"+str(row["needed"]), "shared"+str(row["shared"]),
-                            f"{length}-{row['kind']}", f"{length}-{row['uncertainty']}"]:
+                for key in group_keys(row,length):
                     groups[key].append((t,p))
                 other = row["other"]
                 alt = (project(true[i,-1],other,w),project(prefix[i,-1],other,w))
