@@ -160,7 +160,7 @@ def build():
     dump(OUT/"manifest.json",dict(seed=SEED,anchors=anchors,existing_ops=len(children),
          old_used=len(used & set(range(len(old)))),new=len(texts)-len(old),
          distributions={s:dict(Counter(r.get("kind",r.get("op")) for r in pairs+ops+queries if r["split"]==s)) for s in splits},
-         sha256={p.name:digest(p) for p in OUT.glob("*.gz")}))
+         sha256={p.name:digest(p) for p in OUT.glob("*.gz") if not p.name.endswith("-test.gz")}))
     print(len(pairs),len(ops),len(queries),len(texts)-len(old),len(children))
 
 
