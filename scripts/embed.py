@@ -36,9 +36,10 @@ cache = Path("runs") / hashlib.sha256(str(identity).encode()).hexdigest()
 cache.mkdir(exist_ok=True, parents=True)
 gb = 10**9
 initial = torch.cuda.mem_get_info()[0]
-if initial < 15*gb:
+# CP0 measured 8.47 GB including CUDA context. Reserve 3 GB plus margin.
+if initial < 13.5*gb:
     raise RuntimeError("insufficient free memory")
-torch.cuda.set_per_process_memory_fraction(10.8*gb/torch.cuda.get_device_properties(0).total_memory)
+torch.cuda.set_per_process_memory_fraction(9.6*gb/torch.cuda.get_device_properties(0).total_memory)
 model = AutoModel.from_pretrained(cfg.model, local_files_only=True, dtype=torch.bfloat16).eval()
 model.requires_grad_(False).to("cuda")
 arrays = []

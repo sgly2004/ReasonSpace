@@ -1,0 +1,492 @@
+[
+  {
+    "model": "linear",
+    "relation": "eq",
+    "predicted": false,
+    "pair": 0,
+    "texts": [
+      "开关A接通",
+      "A号开关已接通"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "eq",
+    "predicted": false,
+    "pair": 1,
+    "texts": [
+      "并非（开关A接通）",
+      "不满足（A号开关已接通）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "eq",
+    "predicted": true,
+    "pair": 1039,
+    "texts": [
+      "不满足（（只要（F号开关已接通）就（不满足（C号开关已接通）））和（A号开关已接通）真假相同）",
+      "不满足（（只要（C号开关已接通）就（不满足（A号开关已接通）））和（D号开关已接通）真假相同）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "eq",
+    "predicted": true,
+    "pair": 2345,
+    "texts": [
+      "（（F号开关已接通）和（H号开关已接通）真假相同）和（（D号开关已接通）、（C号开关已接通）中至少一项为真）真假相同",
+      "（（C号开关已接通）和（B号开关已接通）真假相同）和（（D号开关已接通）和（A号开关已接通）真假相同）真假相同"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ab",
+    "predicted": false,
+    "pair": 1087,
+    "texts": [
+      "（（F号开关已接通）、（不满足（D号开关已接通））中至少一项为真）并且（A号开关已接通）",
+      "（若（开关C接通）则（开关B接通））或（开关A接通）（含两者）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ab",
+    "predicted": false,
+    "pair": 1135,
+    "texts": [
+      "并非（（开关B接通）或（开关A接通）（含两者））",
+      "只要（A号开关已接通）就（B号开关已接通）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ab",
+    "predicted": true,
+    "pair": 0,
+    "texts": [
+      "开关A接通",
+      "A号开关已接通"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ab",
+    "predicted": true,
+    "pair": 52,
+    "texts": [
+      "（开关B接通）当且仅当（开关A接通）",
+      "（B号开关已接通）和（A号开关已接通）真假相同"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ba",
+    "predicted": false,
+    "pair": 1018,
+    "texts": [
+      "不满足（（（G号开关已接通）并且（D号开关已接通））并且（C号开关已接通））",
+      "不满足（只要（（A号开关已接通）、（B号开关已接通）中至少一项为真）就（D号开关已接通））"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ba",
+    "predicted": false,
+    "pair": 1026,
+    "texts": [
+      "只要（（B号开关已接通）、（C号开关已接通）中至少一项为真）就（（D号开关已接通）、（A号开关已接通）中至少一项为真）",
+      "并非（（若（开关A接通）则（并非（开关B接通）））或（开关C接通）（含两者））"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ba",
+    "predicted": true,
+    "pair": 4,
+    "texts": [
+      "若（并非（开关B接通））则（并非（开关A接通））",
+      "只要（不满足（B号开关已接通））就（不满足（A号开关已接通））"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "strict_ba",
+    "predicted": true,
+    "pair": 5,
+    "texts": [
+      "若（并非（开关A接通））则（并非（开关B接通））",
+      "只要（不满足（A号开关已接通））就（不满足（B号开关已接通））"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "neither",
+    "predicted": false,
+    "pair": 994,
+    "texts": [
+      "不满足（只要（只要（H号开关已接通）就（A号开关已接通））就（（C号开关已接通）并且（F号开关已接通）））",
+      "（（开关A接通）或（并非（开关D接通））（含两者））或（若（开关B接通）则（开关C接通））（含两者）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "neither",
+    "predicted": false,
+    "pair": 1002,
+    "texts": [
+      "只要（B号开关已接通）就（A号开关已接通）",
+      "（（B号开关已接通）和（不满足（A号开关已接通））真假相同）并且（（C号开关已接通）和（D号开关已接通）真假相同）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "neither",
+    "predicted": true,
+    "pair": 1,
+    "texts": [
+      "并非（开关A接通）",
+      "不满足（A号开关已接通）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "neither",
+    "predicted": true,
+    "pair": 6,
+    "texts": [
+      "（并非（开关A接通））或（开关B接通）（含两者）",
+      "（不满足（A号开关已接通））、（B号开关已接通）中至少一项为真"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "incompatible",
+    "predicted": false,
+    "pair": 1064,
+    "texts": [
+      "（（B号开关已接通）并且（不满足（E号开关已接通）））并且（G号开关已接通）",
+      "并非（（若（开关E接通）则（并非（开关G接通）））当且仅当（开关B接通））"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "incompatible",
+    "predicted": false,
+    "pair": 1076,
+    "texts": [
+      "并非（（若（开关E接通）则（并非（开关C接通）））或（（开关B接通）且（开关D接通））（含两者））",
+      "并非（（（开关C接通）或（开关A接通）（含两者））或（开关B接通）（含两者））"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "incompatible",
+    "predicted": true,
+    "pair": 51,
+    "texts": [
+      "若（开关B接通）则（开关A接通）",
+      "只要（B号开关已接通）就（A号开关已接通）"
+    ]
+  },
+  {
+    "model": "linear",
+    "relation": "incompatible",
+    "predicted": true,
+    "pair": 62,
+    "texts": [
+      "若（开关B接通）则（开关C接通）",
+      "只要（B号开关已接通）就（C号开关已接通）"
+    ]
+  },
+  {
+    "model": "linear",
+    "case": 0,
+    "task": "mp"
+  },
+  {
+    "model": "linear",
+    "case": 2,
+    "task": "mt"
+  },
+  {
+    "model": "linear",
+    "case": 4,
+    "task": "chain"
+  },
+  {
+    "model": "linear",
+    "case": 6,
+    "task": "joint"
+  },
+  {
+    "model": "linear",
+    "case": 8,
+    "task": "resolution"
+  },
+  {
+    "model": "linear",
+    "case": 10,
+    "task": "irrelevant"
+  },
+  {
+    "model": "linear",
+    "case": 12,
+    "task": "permuted"
+  },
+  {
+    "model": "linear",
+    "case": 123,
+    "task": "unknown"
+  },
+  {
+    "model": "linear",
+    "case": 16,
+    "task": "inconsistent"
+  },
+  {
+    "model": "mlp",
+    "relation": "eq",
+    "predicted": false,
+    "pair": 0,
+    "texts": [
+      "开关A接通",
+      "A号开关已接通"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "eq",
+    "predicted": false,
+    "pair": 1,
+    "texts": [
+      "并非（开关A接通）",
+      "不满足（A号开关已接通）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "eq",
+    "predicted": true,
+    "pair": 1015,
+    "texts": [
+      "不满足（（H号开关已接通）并且（A号开关已接通））",
+      "只要（只要（F号开关已接通）就（不满足（A号开关已接通）））就（（C号开关已接通）、（H号开关已接通）中至少一项为真）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "eq",
+    "predicted": true,
+    "pair": 1018,
+    "texts": [
+      "不满足（（（G号开关已接通）并且（D号开关已接通））并且（C号开关已接通））",
+      "不满足（只要（（A号开关已接通）、（B号开关已接通）中至少一项为真）就（D号开关已接通））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ab",
+    "predicted": false,
+    "pair": 1054,
+    "texts": [
+      "并非（若（（开关A接通）且（开关D接通））则（（开关C接通）或（开关B接通）（含两者）））",
+      "不满足（（（A号开关已接通）和（不满足（D号开关已接通））真假相同）、（B号开关已接通）中至少一项为真）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ab",
+    "predicted": false,
+    "pair": 1135,
+    "texts": [
+      "并非（（开关B接通）或（开关A接通）（含两者））",
+      "只要（A号开关已接通）就（B号开关已接通）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ab",
+    "predicted": true,
+    "pair": 9,
+    "texts": [
+      "（开关A接通）且（开关B接通）",
+      "（A号开关已接通）并且（B号开关已接通）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ab",
+    "predicted": true,
+    "pair": 10,
+    "texts": [
+      "（开关A接通）或（开关B接通）（含两者）",
+      "（A号开关已接通）、（B号开关已接通）中至少一项为真"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ba",
+    "predicted": false,
+    "pair": 1018,
+    "texts": [
+      "不满足（（（G号开关已接通）并且（D号开关已接通））并且（C号开关已接通））",
+      "不满足（只要（（A号开关已接通）、（B号开关已接通）中至少一项为真）就（D号开关已接通））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ba",
+    "predicted": false,
+    "pair": 1026,
+    "texts": [
+      "只要（（B号开关已接通）、（C号开关已接通）中至少一项为真）就（（D号开关已接通）、（A号开关已接通）中至少一项为真）",
+      "并非（（若（开关A接通）则（并非（开关B接通）））或（开关C接通）（含两者））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ba",
+    "predicted": true,
+    "pair": 1,
+    "texts": [
+      "并非（开关A接通）",
+      "不满足（A号开关已接通）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "strict_ba",
+    "predicted": true,
+    "pair": 4,
+    "texts": [
+      "若（并非（开关B接通））则（并非（开关A接通））",
+      "只要（不满足（B号开关已接通））就（不满足（A号开关已接通））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "neither",
+    "predicted": false,
+    "pair": 992,
+    "texts": [
+      "（并非（开关B接通））或（并非（开关E接通））（含两者）",
+      "不满足（只要（（C号开关已接通）、（不满足（D号开关已接通））中至少一项为真）就（只要（E号开关已接通）就（A号开关已接通）））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "neither",
+    "predicted": false,
+    "pair": 993,
+    "texts": [
+      "不满足（（（B号开关已接通）并且（不满足（H号开关已接通）））、（（F号开关已接通）和（G号开关已接通）真假相同）中至少一项为真）",
+      "（（E号开关已接通）和（B号开关已接通）真假相同）并且（D号开关已接通）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "neither",
+    "predicted": true,
+    "pair": 0,
+    "texts": [
+      "开关A接通",
+      "A号开关已接通"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "neither",
+    "predicted": true,
+    "pair": 7,
+    "texts": [
+      "（并非（开关A接通））且（并非（开关B接通））",
+      "（不满足（A号开关已接通））并且（不满足（B号开关已接通））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "incompatible",
+    "predicted": false,
+    "pair": 1241,
+    "texts": [
+      "并非（（（开关B接通）或（并非（开关H接通））（含两者））且（若（开关G接通）则（开关A接通）））",
+      "并非（（（开关G接通）或（开关H接通）（含两者））或（开关E接通）（含两者））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "incompatible",
+    "predicted": false,
+    "pair": 1514,
+    "texts": [
+      "（B号开关已接通）并且（D号开关已接通）",
+      "并非（（开关B接通）或（开关A接通）（含两者））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "incompatible",
+    "predicted": true,
+    "pair": 1,
+    "texts": [
+      "并非（开关A接通）",
+      "不满足（A号开关已接通）"
+    ]
+  },
+  {
+    "model": "mlp",
+    "relation": "incompatible",
+    "predicted": true,
+    "pair": 4,
+    "texts": [
+      "若（并非（开关B接通））则（并非（开关A接通））",
+      "只要（不满足（B号开关已接通））就（不满足（A号开关已接通））"
+    ]
+  },
+  {
+    "model": "mlp",
+    "case": 0,
+    "task": "mp"
+  },
+  {
+    "model": "mlp",
+    "case": 2,
+    "task": "mt"
+  },
+  {
+    "model": "mlp",
+    "case": 4,
+    "task": "chain"
+  },
+  {
+    "model": "mlp",
+    "case": 6,
+    "task": "joint"
+  },
+  {
+    "model": "mlp",
+    "case": 8,
+    "task": "resolution"
+  },
+  {
+    "model": "mlp",
+    "case": 10,
+    "task": "irrelevant"
+  },
+  {
+    "model": "mlp",
+    "case": 12,
+    "task": "permuted"
+  },
+  {
+    "model": "mlp",
+    "case": 15,
+    "task": "unknown"
+  },
+  {
+    "model": "mlp",
+    "case": 16,
+    "task": "inconsistent"
+  }
+]
