@@ -12,6 +12,7 @@ __pycache__/
 /local/
 /data/
 /runs/
-/artifacts/
+/artifacts/*
+!/artifacts/issue1/
 /logs/
 /checkpoints/
